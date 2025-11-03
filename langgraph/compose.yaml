@@ -33,14 +33,13 @@ services:
       - QUESTION="Which sales agent made the most in sales in 2009?"
     depends_on:
       - database
-    models:
-      qwen3:
-        endpoint_var: MODEL_RUNNER_URL
-        model_var: MODEL_RUNNER_MODEL
 
   mcp-gateway:
     # mcp-gateway secures your MCP servers
-    image: docker/mcp-gateway:latest
+    # image: docker/mcp-gateway:latest
+    image: docker/mcp-gateway:origin-fix-test
+    ports:
+      - 8811:8811
     use_api_socket: true
     command:
       - --transport=sse
@@ -50,10 +49,6 @@ services:
       - --tools=query
     secrets:
       - database-url
-
-models:
-  qwen3:
-    model: ai/qwen3:14B-Q6_K
 
 secrets:
   database-url:
